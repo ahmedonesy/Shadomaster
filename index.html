@@ -2,517 +2,707 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShadowMaster Pro v2 — استوديو الألمانية والـ Shadowing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <title>ShadowMaster App — استوديو الألمانية والـ Shadowing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050811;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-2: rgba(23, 35, 61, 0.85);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --indigo: #818cf8;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --radius: 22px;
+      --bg: #070b14;
+      --card: #111827;
+      --card-2: #182236;
+      --line: rgba(148, 163, 184, 0.16);
+      --txt: #f8fafc;
+      --mut: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.2), transparent 38%),
-        radial-gradient(circle at 90% 15%, rgba(129, 140, 248, 0.2), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.1), transparent 45%),
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.22), transparent 45%),
         var(--bg);
-      color: var(--text);
+      color: var(--txt);
       min-height: 100vh;
-      line-height: 1.65;
-      padding-bottom: 60px;
+      padding-bottom: 84px;
     }
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 14px; }
-
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-    }
-
-    .header {
-      padding: 20px 22px;
+    /* App Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .badge-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+    .app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #05101d;
+      font-weight: 900;
       display: grid;
       place-items: center;
-      color: #04101f;
-      font-weight: 900;
-      font-size: 1.2rem;
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+      font-size: 0.95rem;
     }
 
-    .brand h1 {
-      font-size: 1.3rem;
-      font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, #bae6fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .app-title h1 { font-size: 1.02rem; font-weight: 900; }
+    .app-title span { font-size: 0.74rem; color: var(--mut); display: block; }
 
-    .brand p { font-size: 0.84rem; color: var(--muted); }
-
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .chip {
-      padding: 6px 13px;
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 0.76rem;
+      font-weight: 800;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+    .screen {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+      display: none;
     }
 
-    .box { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .box-title { font-size: 0.98rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
-    .box-sub { font-size: 0.82rem; color: var(--muted); }
+    .screen.active { display: block; }
 
-    .upload-area {
-      border: 1.5px dashed rgba(56, 189, 248, 0.42);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-h {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hint { font-size: 0.8rem; color: var(--mut); margin-bottom: 10px; }
+
+    .pick-btn {
+      width: 100%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      background: var(--card-2);
+      color: var(--txt);
       border-radius: 16px;
       padding: 14px;
       text-align: center;
-      background: rgba(8, 13, 25, 0.65);
       cursor: pointer;
-      transition: 0.2s ease;
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
     }
 
-    .upload-area:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
-    .upload-area strong { display: block; font-size: 0.9rem; }
-    .upload-area small { color: var(--muted); font-size: 0.76rem; }
+    .pick-btn small { display: block; color: var(--mut); font-weight: 400; font-size: 0.74rem; margin-top: 2px; }
     input[type="file"] { display: none; }
 
-    textarea, .input {
+    textarea, .txt-in {
       width: 100%;
-      background: rgba(8, 13, 25, 0.8);
-      border: 1px solid var(--border);
+      background: var(--card-2);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px 12px;
-      color: var(--text);
+      color: var(--txt);
       font-family: inherit;
       font-size: 0.86rem;
       outline: none;
     }
 
-    textarea:focus, .input:focus { border-color: var(--cyan); }
-    .status { font-size: 0.8rem; min-height: 20px; color: var(--emerald); font-weight: 600; }
+    .status { font-size: 0.78rem; color: var(--ok); margin-top: 8px; min-height: 18px; font-weight: 700; }
 
-    .player-bar { padding: 16px 20px; margin-bottom: 18px; display: none; flex-direction: column; gap: 10px; }
-    .player-bar.show { display: flex; }
-    .player-bar audio { width: 100%; height: 40px; }
-
-    .toolbar { padding: 14px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .toolbar .input { flex: 1; min-width: 210px; }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 13px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    /* Focus Shadowing Card */
+    .focus-card {
+      background: linear-gradient(160deg, rgba(24, 34, 54, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 14px;
     }
 
-    .btn:hover { border-color: var(--border-glow); transform: translateY(-1px); }
-    .btn-grad { background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #04101f; border: none; }
-    .btn-on { background: rgba(52, 211, 153, 0.18); border-color: var(--emerald); color: var(--emerald); }
-
-    .list { display: flex; flex-direction: column; gap: 14px; }
-    .card { padding: 20px; transition: 0.2s ease; }
-    .card:hover { border-color: var(--border-glow); }
-
-    .card-top {
+    .meta-row {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.76rem;
+      color: var(--mut);
+      margin-bottom: 12px;
     }
 
-    .cat-pill {
-      background: rgba(129, 140, 248, 0.18);
-      color: #c7d2fe;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .de {
+    .de-box {
       font-family: 'Inter', 'Cairo', sans-serif;
       direction: ltr;
       text-align: left;
       font-size: 1.24rem;
       font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
+      line-height: 1.5;
+      color: #fff;
+      margin-bottom: 10px;
     }
 
-    .ar { font-size: 1rem; font-weight: 700; color: #7dd3fc; margin-bottom: 10px; }
-    .ar.blur { filter: blur(6px); cursor: pointer; user-select: none; }
-
-    .note {
-      background: rgba(8, 13, 25, 0.72);
-      border-right: 3px solid var(--cyan);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .ar-box {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #7dd3fc;
       margin-bottom: 14px;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .empty { padding: 44px 20px; text-align: center; color: var(--muted); }
+    .ar-box.hide { filter: blur(7px); cursor: pointer; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--txt);
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #05101d;
+      border: none;
+    }
+
+    .btn-full { grid-column: 1 / -1; }
+
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mini-de {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-ar { font-size: 0.88rem; color: #bae6fd; margin-bottom: 10px; }
+
+    .mini-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-actions .btn { padding: 7px 11px; font-size: 0.78rem; flex: 1; }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--mut);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.ico { font-size: 1.15rem; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="header glass">
-      <div class="brand">
-        <div class="badge-logo">SM</div>
-        <div>
-          <h1>ShadowMaster Pro v2</h1>
-          <p>تشغيل مقاطع الفيديو الألمانية بملف SRT + الصوت محلياً بدون حظر</p>
-        </div>
+  <header class="app-header">
+    <div class="app-title">
+      <div class="app-icon">SM</div>
+      <div>
+        <h1>ShadowMaster</h1>
+        <span id="headerSub">وضع التطبيق • 0 جملة</span>
       </div>
-      <div class="chips">
-        <span class="chip" id="statCount">0 جملة</span>
-        <span class="chip" id="statVersion">v2.0</span>
-      </div>
-    </header>
+    </div>
+    <span class="badge" id="clipBadge">0 مقطع صوتي</span>
+  </header>
 
-    <section class="grid-3">
-      <div class="box glass">
-        <div class="box-title"><span>📄 ملف ترجمة SRT</span></div>
-        <p class="box-sub">ارفع ملف <strong>.srt</strong> لتقسيم الجمل تلقائياً حسب التوقيت.</p>
-        <label class="upload-area">
-          <strong>اختيار ملف .srt</strong>
-          <small>يدعم العربية والألمانية والتوقيتات</small>
-          <input type="file" id="srtFile" accept=".srt,text/plain" />
-        </label>
-        <div class="status" id="srtMsg"></div>
-      </div>
-
-      <div class="box glass">
-        <div class="box-title"><span>🎧 ملف الصوت للفيديو</span></div>
-        <p class="box-sub">ارفع صوت الفيديو (MP3 / WAV / M4A) لتشغيل كل جملة في وقتها.</p>
-        <label class="upload-area">
-          <strong>اختيار ملف صوتي</strong>
-          <small>تشغيل مباشر في المتصفح والتطبيق</small>
-          <input type="file" id="audioFile" accept="audio/*" />
-        </label>
-        <div class="status" id="audioMsg"></div>
-      </div>
-
-      <div class="box glass">
-        <div class="box-title"><span>✍️ لصق نص أو SRT يدوياً</span></div>
-        <p class="box-sub">الصق محتوى SRT أو جملاً ألمانية (كل سطر جملة).</p>
-        <textarea id="pasteBox" rows="2" placeholder="الصق نص SRT أو جملاً ألمانية هنا..."></textarea>
-        <button class="btn btn-grad" id="loadPasteBtn">⚡ توليد البطاقات</button>
-      </div>
-    </section>
-
-    <div class="player-bar glass" id="playerBar">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <strong style="font-size:0.9rem;">🎚️ مشغّل الصوت الرئيسي</strong>
-        <span id="segBadge" style="font-size:0.8rem; color:var(--cyan);">جاهز</span>
-      </div>
-      <audio id="audioEl" controls preload="metadata"></audio>
+  <!-- Tab 1: Shadowing Player -->
+  <section class="screen active" id="tab-learn">
+    <div class="txt-in" style="margin-bottom:12px;">
+      <input id="searchBox" type="text" placeholder="🔍 ابحث في الجمل الألمانية أو الترجمة..." style="width:100%; background:none; border:none; color:inherit; font:inherit; outline:none;" />
     </div>
 
-    <div class="toolbar glass">
-      <input type="text" class="input" id="searchBox" placeholder="ابحث في الجمل أو التصنيفات..." />
-      <button class="btn" id="hideArBtn">👁️ إخفاء الترجمة</button>
-      <button class="btn" id="repeatBtn">🔁 تكرار: 1x</button>
-      <button class="btn" id="rateBtn">⏩ السرعة: 1.0x</button>
-      <button class="btn btn-grad" id="saveJsonBtn">💾 تصدير JSON</button>
+    <div class="focus-card" id="focusCard">
+      <div class="meta-row">
+        <span id="focusIdx">جملة 1 من 1</span>
+        <span id="focusTime">⏱️ --:--</span>
+      </div>
+      <div class="de-box" id="focusDe">ارفع ملف SRT وصوت الفيديو من تبويب (ملفات) لبدء التقطيع الذكي.</div>
+      <div class="ar-box" id="focusAr">سيتم دمج الجمل تلقائياً بشكل ذكي وتقطيع صوت كل جملة بشكل مستقل.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-main btn-full" id="playFocusBtn">▶️ تشغيل المقطع المقصوص (Shadowing)</button>
+        <button class="btn" id="prevBtn">⏮️ السابقة</button>
+        <button class="btn" id="nextBtn">⏭️ التالية</button>
+        <button class="btn" id="speedCycleBtn">⏩ السرعة: 1.0x</button>
+        <button class="btn" id="repeatCycleBtn">🔁 تكرار: 1x</button>
+        <button class="btn" id="toggleArFocusBtn">👁️ الترجمة</button>
+        <button class="btn" id="exportClipBtn">✂️ حفظ صوت الجملة</button>
+      </div>
     </div>
 
-    <main class="list" id="listEl">
-      <div class="empty glass">جاري تحميل الجمل...</div>
-    </main>
-  </div>
+    <div id="allSentencesList"></div>
+  </section>
+
+  <!-- Tab 2: SRT & Audio Slicer -->
+  <section class="screen" id="tab-files">
+    <div class="card">
+      <div class="section-h"><span>1. ملف ترجمة SRT (دمج ذكي للجمل)</span></div>
+      <p class="hint">يدمج السطور القصيرة المتتابعة لتكوين جملة ألمانية كاملة بدل التقطيع السطحي العشوائي.</p>
+      <label class="pick-btn">
+        📄 اختر ملف .srt
+        <small>يقرأ التوقيتات ويجمع الجمل المكتملة</small>
+        <input type="file" id="srtInput" accept=".srt,text/plain" />
+      </label>
+      <div class="status" id="srtStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-h"><span>2. ملف الصوت للفيديو (تقطيع حقيقي للمقاطع)</span></div>
+      <p class="hint">يُحلل الملف الصوتي ويُقطّع كل جملة إلى مقطع صوتي منفصل حسب توقيتها في SRT.</p>
+      <label class="pick-btn">
+        🎧 اختر ملف صوت الفيديو (MP3 / WAV / M4A)
+        <small>تقطيع صوتي حقيقي داخل التطبيق</small>
+        <input type="file" id="audioInput" accept="audio/*" />
+      </label>
+      <div class="status" id="audioStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-h"><span>3. لصق نص أو SRT يدوياً</span></div>
+      <textarea id="manualText" rows="3" placeholder="الصق نص SRT أو نصاً ألمانياً هنا..."></textarea>
+      <button class="btn btn-main btn-full" style="margin-top:10px;" id="parseManualBtn">⚡ تحليل وتقسيم الجمل بذكاء</button>
+    </div>
+  </section>
+
+  <!-- Tab 3: Export & App Info -->
+  <section class="screen" id="tab-tools">
+    <div class="card">
+      <div class="section-h"><span>تصدير البيانات</span></div>
+      <p class="hint">احفظ الجمل المقسّمة مع توقيتها كملف JSON لاستخدامه أو مشاركته.</p>
+      <button class="btn btn-main btn-full" id="downloadJsonBtn">💾 تصدير sentences.json</button>
+    </div>
+
+    <div class="card">
+      <div class="section-h"><span>ملاحظة حول تحويله إلى APK</span></div>
+      <p class="hint">الواجهة مبنية بهيكل تطبيق موبايل (شريط علوي، شاشة تركيز للـ Shadowing، وتنقل سفلي)، ويمكن تغليفها مباشرة في مشروع Android / Capacitor أو PWABuilder لإنتاج ملف <strong>APK</strong>.</p>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-learn"><span class="ico">🎧</span><span>التدريب</span></button>
+    <button class="nav-btn" data-tab="tab-files"><span class="ico">✂️</span><span>SRT والصوت</span></button>
+    <button class="nav-btn" data-tab="tab-tools"><span class="ico">📱</span><span>التصدير</span></button>
+  </nav>
 
   <script>
-    const rates = [1.0, 0.85, 0.75, 1.15];
+    const speeds = [1.0, 0.85, 0.75, 1.15];
     const repeats = [1, 2, 3];
-    let rateIdx = 0;
+    let speedIdx = 0;
     let repIdx = 0;
     let hideAr = false;
-    let items = [];
-    let audioUrl = "";
-    let stopTimer = null;
+    let sentences = [];
+    let currentIndex = 0;
+    let audioCtx = null;
+    let audioBuffer = null;
+    let activeSource = null;
+    let slicedClips = []; // { start, end, blob, url }
 
-    const listEl = document.getElementById("listEl");
-    const statCount = document.getElementById("statCount");
+    const headerSub = document.getElementById("headerSub");
+    const clipBadge = document.getElementById("clipBadge");
     const searchBox = document.getElementById("searchBox");
-    const hideArBtn = document.getElementById("hideArBtn");
-    const repeatBtn = document.getElementById("repeatBtn");
-    const rateBtn = document.getElementById("rateBtn");
-    const saveJsonBtn = document.getElementById("saveJsonBtn");
-    const srtFile = document.getElementById("srtFile");
-    const audioFile = document.getElementById("audioFile");
-    const pasteBox = document.getElementById("pasteBox");
-    const loadPasteBtn = document.getElementById("loadPasteBtn");
-    const srtMsg = document.getElementById("srtMsg");
-    const audioMsg = document.getElementById("audioMsg");
-    const playerBar = document.getElementById("playerBar");
-    const audioEl = document.getElementById("audioEl");
-    const segBadge = document.getElementById("segBadge");
+    const focusIdx = document.getElementById("focusIdx");
+    const focusTime = document.getElementById("focusTime");
+    const focusDe = document.getElementById("focusDe");
+    const focusAr = document.getElementById("focusAr");
+    const allSentencesList = document.getElementById("allSentencesList");
 
-    function currentRate() { return rates[rateIdx]; }
-    function currentRepeat() { return repeats[repIdx]; }
+    // Bottom navigation
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-    function speakDe(text, times = 1) {
+    function parseTime(ts) {
+      const m = ts.trim().match(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (!m) return null;
+      return +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000;
+    }
+
+    // Smart sentence merger: merges short SRT cues until a sentence finishes naturally
+    function smartMergeSrt(raw) {
+      const clean = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+      if (!clean) return [];
+
+      const blocks = clean.split(/\n\s*\n/);
+      const cues = [];
+
+      for (const b of blocks) {
+        const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
+        const tIdx = lines.findIndex((l) => l.includes("-->"));
+        if (tIdx === -1 || lines.length <= tIdx + 1) continue;
+        const [sStr, eStr] = lines[tIdx].split("-->");
+        const start = parseTime(sStr);
+        const end = parseTime(eStr);
+        const text = lines.slice(tIdx + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        if (text && start !== null && end !== null && end > start) {
+          cues.push({ start, end, text });
+        }
+      }
+
+      if (!cues.length) {
+        return clean
+          .split(/(?<=[.!?])\s+|\n+/)
+          .map((t) => t.trim())
+          .filter((t) => t.length > 1)
+          .map((de, i) => ({
+            id: `s_${i + 1}`,
+            de,
+            ar: "ترجمة غير مضافة — يمكنك تعديلها بعد التصدير",
+            note: "جملة مقسّمة ذكياً"
+          }));
+      }
+
+      const merged = [];
+      let bufText = [];
+      let bufStart = null;
+      let bufEnd = null;
+
+      for (const c of cues) {
+        if (bufStart === null) bufStart = c.start;
+        bufText.push(c.text);
+        bufEnd = c.end;
+
+        const joined = bufText.join(" ").replace(/\s+/g, " ").trim();
+        const wordCount = joined.split(/\s+/).length;
+        const dur = bufEnd - bufStart;
+        const endsSentence = /[.!?…]["»”']?$/.test(joined);
+
+        if ((endsSentence && wordCount >= 4) || dur >= 7.5 || wordCount >= 18) {
+          merged.push({
+            id: `clip_${merged.length + 1}`,
+            de: joined,
+            ar: "ترجمة غير مضافة — يمكنك تعديلها في JSON",
+            note: `توقيت مدمج: ${bufStart.toFixed(1)}s – ${bufEnd.toFixed(1)}s`,
+            start: Number(bufStart.toFixed(2)),
+            end: Number(bufEnd.toFixed(2))
+          });
+          bufText = [];
+          bufStart = null;
+          bufEnd = null;
+        }
+      }
+
+      if (bufText.length && bufStart !== null) {
+        merged.push({
+          id: `clip_${merged.length + 1}`,
+          de: bufText.join(" ").replace(/\s+/g, " ").trim(),
+          ar: "ترجمة غير مضافة — يمكنك تعديلها في JSON",
+          note: `توقيت مدمج: ${bufStart.toFixed(1)}s – ${bufEnd.toFixed(1)}s`,
+          start: Number(bufStart.toFixed(2)),
+          end: Number(bufEnd.toFixed(2))
+        });
+      }
+
+      return merged;
+    }
+
+    // Convert AudioBuffer slice to WAV Blob for real extracted clips
+    function audioBufferToWavBlob(buffer, startSec, endSec) {
+      const sampleRate = buffer.sampleRate;
+      const startSample = Math.max(0, Math.floor(startSec * sampleRate));
+      const endSample = Math.min(buffer.length, Math.floor(endSec * sampleRate));
+      const len = Math.max(1, endSample - startSample);
+      const numChannels = 1;
+      const bytesPerSample = 2;
+      const dataSize = len * numChannels * bytesPerSample;
+      const out = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(out);
+
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+      view.setUint16(32, numChannels * bytesPerSample, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      const ch0 = buffer.getChannelData(0);
+      const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : ch0;
+      let offset = 44;
+      for (let i = 0; i < len; i++) {
+        const mono = (ch0[startSample + i] + ch1[startSample + i]) * 0.5;
+        const clamped = Math.max(-1, Math.min(1, mono));
+        view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+        offset += 2;
+      }
+
+      return new Blob([out], { type: "audio/wav" });
+    }
+
+    async function sliceAllClips() {
+      slicedClips.forEach((c) => c.url && URL.revokeObjectURL(c.url));
+      slicedClips = [];
+
+      if (!audioBuffer || !sentences.length) {
+        clipBadge.textContent = "0 مقطع صوتي";
+        return;
+      }
+
+      for (let i = 0; i < sentences.length; i++) {
+        const s = sentences[i];
+        if (typeof s.start === "number" && typeof s.end === "number" && s.end > s.start) {
+          const st = Math.max(0, s.start - 0.08);
+          const en = Math.min(audioBuffer.duration, s.end + 0.15);
+          const blob = audioBufferToWavBlob(audioBuffer, st, en);
+          const url = URL.createObjectURL(blob);
+          slicedClips[i] = { start: st, end: en, blob, url };
+        }
+      }
+
+      const count = slicedClips.filter(Boolean).length;
+      clipBadge.textContent = `${count} مقطع صوتي`;
+    }
+
+    function speakFallback(text, times = 1) {
       if (!("speechSynthesis" in window) || !text) return;
       window.speechSynthesis.cancel();
       for (let i = 0; i < times; i++) {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "de-DE";
-        u.rate = currentRate();
+        u.rate = speeds[speedIdx];
         window.speechSynthesis.speak(u);
       }
     }
 
-    function playClip(item) {
-      if (stopTimer) {
-        clearTimeout(stopTimer);
-        stopTimer = null;
-      }
-      const totalReps = currentRepeat();
+    function playSentenceAt(idx) {
+      const item = sentences[idx];
+      if (!item) return;
+      currentIndex = idx;
+      renderFocus();
 
-      if (audioUrl && typeof item.start === "number" && typeof item.end === "number" && item.end > item.start) {
+      if (activeSource) {
+        try { activeSource.stop(); } catch (_) {}
+        activeSource = null;
+      }
+
+      const clip = slicedClips[idx];
+      const reps = repeats[repIdx];
+      const rate = speeds[speedIdx];
+
+      if (clip && clip.url) {
         let done = 0;
-        const runOnce = () => {
+        const playOnce = () => {
           done += 1;
-          audioEl.playbackRate = currentRate();
-          audioEl.currentTime = Math.max(0, item.start - 0.1);
-          audioEl.play().catch(() => speakDe(item.de, 1));
-          segBadge.textContent = `مقطع ${item.start.toFixed(1)}s → ${item.end.toFixed(1)}s (إعادة ${done}/${totalReps})`;
-          const ms = Math.max(700, ((item.end - item.start + 0.2) / currentRate()) * 1000);
-          stopTimer = setTimeout(() => {
-            audioEl.pause();
-            if (done < totalReps) runOnce();
-          }, ms);
+          const el = new Audio(clip.url);
+          el.playbackRate = rate;
+          el.play().catch(() => speakFallback(item.de, 1));
+          el.onended = () => {
+            if (done < reps) playOnce();
+          };
         };
-        runOnce();
+        playOnce();
       } else {
-        speakDe(item.de, totalReps);
+        speakFallback(item.de, reps);
       }
     }
 
-    function parseTs(str) {
-      const m = str.trim().match(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})/);
-      if (!m) return null;
-      return +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000;
-    }
+    function renderFocus() {
+      const item = sentences[currentIndex];
+      headerSub.textContent = `وضع التطبيق • ${sentences.length} جملة`;
 
-    function parseSrtOrText(raw, title = "مخصص") {
-      const clean = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
-      if (!clean) return [];
-
-      const blocks = clean.split(/\n\s*\n/);
-      const out = [];
-
-      for (const b of blocks) {
-        const lines = b.split("\n").map((x) => x.trim()).filter(Boolean);
-        const tIdx = lines.findIndex((x) => x.includes("-->"));
-        if (tIdx !== -1 && lines.length > tIdx + 1) {
-          const [sStr, eStr] = lines[tIdx].split("-->");
-          const start = parseTs(sStr);
-          const end = parseTs(eStr);
-          const text = lines.slice(tIdx + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-          if (text && start !== null && end !== null && end > start) {
-            out.push({
-              id: `clip_${out.length + 1}`,
-              de: text,
-              ar: "أضف ترجمة أو صدّر JSON للتعديل",
-              note: `التوقيت: ${start.toFixed(1)}s – ${end.toFixed(1)}s`,
-              category: title.slice(0, 26),
-              start,
-              end
-            });
-          }
-        }
-      }
-
-      if (out.length) return out;
-
-      return clean
-        .split("\n")
-        .map((x) => x.trim())
-        .filter(Boolean)
-        .map((line, i) => ({
-          id: `line_${i + 1}`,
-          de: line,
-          ar: "جملة مضافة يدوياً",
-          note: "جاهزة لتدريب Shadowing والنطق",
-          category: title.slice(0, 26)
-        }));
-    }
-
-    function esc(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function render() {
-      const q = searchBox.value.trim().toLowerCase();
-      const list = items.filter(
-        (x) =>
-          !q ||
-          (x.de || "").toLowerCase().includes(q) ||
-          (x.ar || "").toLowerCase().includes(q) ||
-          (x.category || "").toLowerCase().includes(q)
-      );
-
-      statCount.textContent = `${list.length} جملة`;
-
-      if (!list.length) {
-        listEl.innerHTML = `<div class="empty glass">لا توجد جمل مطابقة. ارفع ملف <strong>.srt</strong> أو الصق نصاً من الأعلى.</div>`;
+      if (!item) {
+        focusIdx.textContent = "جملة 0 من 0";
+        focusTime.textContent = "⏱️ --:--";
+        focusDe.textContent = "لا توجد جمل بعد. انتقل إلى تبويب (SRT والصوت).";
+        focusAr.textContent = "";
         return;
       }
 
-      listEl.innerHTML = list
-        .map((x, idx) => {
-          const timeLbl =
-            typeof x.start === "number" && typeof x.end === "number"
-              ? `⏱️ ${x.start.toFixed(1)}s – ${x.end.toFixed(1)}s`
-              : `#${idx + 1}`;
-          return `
-            <article class="card glass">
-              <div class="card-top">
-                <span class="cat-pill">${esc(x.category || "عام")}</span>
-                <span>${timeLbl}</span>
-              </div>
-              <div class="de">${esc(x.de)}</div>
-              <div class="ar ${hideAr ? "blur" : ""}" onclick="this.classList.remove('blur')">${esc(x.ar)}</div>
-              ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
-              <div class="actions">
-                <button class="btn btn-grad" onclick='runItem(${JSON.stringify(x.id)})'>▶️ تشغيل Shadowing</button>
-                <button class="btn" onclick='speakDe(${JSON.stringify(x.de)}, 1)'>🗣️ نطق ألماني</button>
-                <button class="btn" onclick='navigator.clipboard?.writeText(${JSON.stringify(x.de)})'>📋 نسخ</button>
-              </div>
-            </article>
-          `;
-        })
+      focusIdx.textContent = `جملة ${currentIndex + 1} من ${sentences.length}`;
+      focusTime.textContent =
+        typeof item.start === "number" && typeof item.end === "number"
+          ? `⏱️ ${item.start.toFixed(1)}s – ${item.end.toFixed(1)}s`
+          : "⏱️ TTS";
+      focusDe.textContent = item.de;
+      focusAr.textContent = item.ar || "";
+      focusAr.classList.toggle("hide", hideAr);
+    }
+
+    function renderList() {
+      const q = searchBox.value.trim().toLowerCase();
+      const filtered = sentences
+        .map((s, i) => ({ s, i }))
+        .filter(({ s }) => !q || (s.de || "").toLowerCase().includes(q) || (s.ar || "").toLowerCase().includes(q));
+
+      allSentencesList.innerHTML = filtered
+        .map(
+          ({ s, i }) => `
+          <div class="mini-card">
+            <div class="meta-row" style="margin-bottom:6px;">
+              <span>#${i + 1}</span>
+              <span>${typeof s.start === "number" ? `${s.start.toFixed(1)}s – ${s.end.toFixed(1)}s` : "نص"}</span>
+            </div>
+            <div class="mini-de">${esc(s.de)}</div>
+            <div class="mini-ar">${esc(s.ar)}</div>
+            <div class="mini-actions">
+              <button class="btn btn-main" onclick="playSentenceAt(${i})">▶️ تشغيل</button>
+              <button class="btn" onclick="copySentence(${i})">📋 نسخ</button>
+            </div>
+          </div>
+        `
+        )
         .join("");
     }
 
-    window.runItem = function (id) {
-      const found = items.find((i) => i.id === id);
-      if (found) playClip(found);
-    };
-    window.speakDe = speakDe;
+    function esc(t) {
+      return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
-    srtFile.addEventListener("change", (e) => {
+    window.playSentenceAt = playSentenceAt;
+    window.copySentence = (i) => navigator.clipboard?.writeText(sentences[i]?.de || "");
+
+    document.getElementById("srtInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const parsed = parseSrtOrText(String(r.result || ""), f.name.replace(/\.srt$/i, ""));
-        if (!parsed.length) {
-          srtMsg.textContent = "⚠️ تعذر قراءة مقاطع صالحة من الملف.";
-          srtMsg.style.color = "var(--amber)";
-          return;
-        }
-        items = parsed;
-        srtMsg.textContent = `✅ تم تحميل ${parsed.length} مقطع من ${f.name}`;
-        srtMsg.style.color = "var(--emerald)";
-        render();
-      };
-      r.readAsText(f, "utf-8");
+      const txt = await f.text();
+      sentences = smartMergeSrt(txt);
+      currentIndex = 0;
+      document.getElementById("srtStatus").textContent = `✅ تم دمج وتقسيم ${sentences.length} جملة ذكية`;
+      await sliceAllClips();
+      renderFocus();
+      renderList();
+      document.querySelector('[data-tab="tab-learn"]').click();
     });
 
-    audioFile.addEventListener("change", (e) => {
+    document.getElementById("audioInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      audioUrl = URL.createObjectURL(f);
-      audioEl.src = audioUrl;
-      playerBar.classList.add("show");
-      audioMsg.textContent = `✅ تم تحميل الصوت: ${f.name}`;
-      audioMsg.style.color = "var(--emerald)";
+      document.getElementById("audioStatus").textContent = "⏳ جاري تحليل وتقطيع المقاطع الصوتية...";
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const arr = await f.arrayBuffer();
+      audioBuffer = await audioCtx.decodeAudioData(arr);
+      await sliceAllClips();
+      document.getElementById("audioStatus").textContent = `✅ تم استخراج ${slicedClips.filter(Boolean).length} مقطع صوتي منفصل`;
     });
 
-    loadPasteBtn.addEventListener("click", () => {
-      const parsed = parseSrtOrText(pasteBox.value, "نص يدوي");
-      if (!parsed.length) return;
-      items = parsed;
-      render();
+    document.getElementById("parseManualBtn").addEventListener("click", async () => {
+      const raw = document.getElementById("manualText").value;
+      sentences = smartMergeSrt(raw);
+      currentIndex = 0;
+      await sliceAllClips();
+      renderFocus();
+      renderList();
+      document.querySelector('[data-tab="tab-learn"]').click();
     });
 
-    hideArBtn.addEventListener("click", () => {
-      hideAr = !hideAr;
-      hideArBtn.classList.toggle("btn-on", hideAr);
-      render();
+    document.getElementById("playFocusBtn").addEventListener("click", () => playSentenceAt(currentIndex));
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (!sentences.length) return;
+      currentIndex = (currentIndex - 1 + sentences.length) % sentences.length;
+      renderFocus();
     });
-
-    repeatBtn.addEventListener("click", () => {
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!sentences.length) return;
+      currentIndex = (currentIndex + 1) % sentences.length;
+      renderFocus();
+    });
+    document.getElementById("speedCycleBtn").addEventListener("click", (e) => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      e.target.textContent = `⏩ السرعة: ${speeds[speedIdx].toFixed(2)}x`;
+    });
+    document.getElementById("repeatCycleBtn").addEventListener("click", (e) => {
       repIdx = (repIdx + 1) % repeats.length;
-      repeatBtn.textContent = `🔁 تكرار: ${currentRepeat()}x`;
+      e.target.textContent = `🔁 تكرار: ${repeats[repIdx]}x`;
     });
-
-    rateBtn.addEventListener("click", () => {
-      rateIdx = (rateIdx + 1) % rates.length;
-      rateBtn.textContent = `⏩ السرعة: ${currentRate().toFixed(2)}x`;
-      audioEl.playbackRate = currentRate();
+    document.getElementById("toggleArFocusBtn").addEventListener("click", () => {
+      hideAr = !hideAr;
+      renderFocus();
     });
-
-    saveJsonBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+    document.getElementById("exportClipBtn").addEventListener("click", () => {
+      const clip = slicedClips[currentIndex];
+      if (!clip || !clip.blob) return;
+      const a = document.createElement("a");
+      a.href = clip.url;
+      a.download = `sentence_${currentIndex + 1}.wav`;
+      a.click();
+    });
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(sentences, null, 2)], { type: "application/json" });
       const u = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = u;
@@ -520,71 +710,25 @@
       a.click();
       URL.revokeObjectURL(u);
     });
+    searchBox.addEventListener("input", renderList);
 
-    searchBox.addEventListener("input", render);
-
-    if ("serviceWorker" in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'shadowmaster-v2-2026-12-11';
-        self.addEventListener('install', (e) => { self.skipWaiting(); });
-        self.addEventListener('activate', (e) => {
-          e.waitUntil(
-            caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
-              .then(() => self.clients.claim())
-          );
-        });
-        self.addEventListener('fetch', (e) => {
-          if (e.request.mode === 'navigate') {
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          }
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
-
-    async function init() {
-      try {
-        const res = await fetch("data/sentences.json?t=" + Date.now(), { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length) {
-            items = data.map((d, i) => ({
-              id: d.id || `s_${i + 1}`,
-              de: d.de || "",
-              ar: d.ar || "",
-              note: d.note || "",
-              category: d.category || "عام",
-              start: typeof d.start === "number" ? d.start : undefined,
-              end: typeof d.end === "number" ? d.end : undefined
-            }));
-          }
-        }
-      } catch (_) {}
-
-      if (!items.length) {
-        items = [
-          {
-            id: "demo_1",
-            de: "Obwohl das Wetter heute regnerisch ist, gehen wir trotzdem spazieren.",
-            ar: "على الرغم من أن الطقس ممطر اليوم، نخرج مع ذلك للتنزه.",
-            note: "روابط B2: obwohl + trotzdem لتوضيح التناقض.",
-            category: "روابط B2"
-          },
-          {
-            id: "demo_2",
-            de: "Ich bereite mich intensiv auf die Prüfung vor.",
-            ar: "أستعد بشكل مكثف للامتحان.",
-            note: "فعل مع حرف جر: sich vorbereiten auf + Akkusativ.",
-            category: "قواعد B2"
-          }
-        ];
+    // Seed initial German Shadowing examples
+    sentences = [
+      {
+        id: "ex_1",
+        de: "Obwohl ich heute wenig Zeit habe, möchte ich trotzdem kurz üben.",
+        ar: "رغم أن لديّ وقتاً قليلاً اليوم، أود مع ذلك أن أتدرب قليلاً.",
+        note: "روابط B2: obwohl + trotzdem."
+      },
+      {
+        id: "ex_2",
+        de: "Es kommt darauf an, wie gut wir uns auf das Gespräch vorbereiten.",
+        ar: "الأمر يتوقف على مدى جودة استعدادنا للمحادثة.",
+        note: "تعبير مهم: es kommt darauf an, dass / wie..."
       }
-      render();
-    }
-
-    init();
+    ];
+    renderFocus();
+    renderList();
   </script>
 </body>
 </html>
