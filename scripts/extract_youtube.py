@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ShadowMaster Pro — YouTube Smart Extractor
+ShadowMaster Pro — YouTube Smart Extractor (Anti-Bot Edition)
 """
 
 import os
@@ -16,10 +16,27 @@ MAX_SENTENCES = int(os.environ.get("MAX_SENTENCES", "40"))
 TARGET_LEVEL = os.environ.get("TARGET_LEVEL", "B1-B2")
 CATEGORY_NAME = os.environ.get("CATEGORY_NAME", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+YOUTUBE_COOKIES = os.environ.get("YOUTUBE_COOKIES", "").strip()
 
 DATA_FILE = "data/sentences.json"
 AUDIO_DIR = "audio"
 TMP_DIR = "tmp_yt"
+COOKIES_FILE = "tmp_yt/cookies.txt"
+
+
+def get_ytdlp_base():
+    cmd = [
+        "yt-dlp",
+        "--no-playlist",
+        "--js-runtimes", "node",
+        "--extractor-args", "youtube:player_client=android_vr,tv,ios",
+    ]
+    if YOUTUBE_COOKIES:
+        os.makedirs(TMP_DIR, exist_ok=True)
+        with open(COOKIES_FILE, "w", encoding="utf-8") as f:
+            f.write(YOUTUBE_COOKIES)
+        cmd.extend(["--cookies", COOKIES_FILE])
+    return cmd
 
 
 def run(cmd):
@@ -237,8 +254,10 @@ def main():
     os.makedirs(AUDIO_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
 
+    base = get_ytdlp_base()
+
     meta_raw = subprocess.check_output(
-        ["yt-dlp", "--dump-json", "--no-playlist", YOUTUBE_URL],
+        base + ["--dump-json", YOUTUBE_URL],
         text=True
     )
     meta = json.loads(meta_raw)
@@ -246,8 +265,7 @@ def main():
     vid_title = meta.get("title", f"YouTube {vid_id}")
     print(f"🎬 Video: {vid_title} ({vid_id})")
 
-    run([
-        "yt-dlp", "--no-playlist",
+    run(base + [
         "-x", "--audio-format", "mp3", "--audio-quality", "5",
         "--write-sub", "--write-auto-sub",
         "--sub-lang", "de,de-DE",
