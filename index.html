@@ -3,218 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShadowMaster Pro — استوديو الألمانية والـ Shadowing</title>
+  <title>ShadowMaster Pro v2 — استوديو الألمانية والـ Shadowing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-elev: rgba(17, 24, 39, 0.78);
-      --card: rgba(20, 29, 48, 0.85);
-      --card-hover: rgba(28, 40, 66, 0.95);
+      --bg: #050811;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-2: rgba(23, 35, 61, 0.85);
       --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --success: #34d399;
-      --warn: #fbbf24;
-      --radius: 20px;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --radius: 22px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.2), transparent 38%),
+        radial-gradient(circle at 90% 15%, rgba(129, 140, 248, 0.2), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.1), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.65;
-      padding-bottom: 48px;
+      padding-bottom: 60px;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 14px; }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
     }
 
-    /* Header */
-    .topbar {
+    .header {
+      padding: 20px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: var(--bg-elev);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
-    .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .badge-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
       display: grid;
       place-items: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: #06101d;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+      color: #04101f;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
     }
 
     .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.2px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
 
-    .stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .pill {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent);
-      padding: 6px 14px;
+    .chip {
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
-    /* Studio Panel */
-    .studio-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .panel {
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .box { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .box-title { font-size: 0.98rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .box-sub { font-size: 0.82rem; color: var(--muted); }
 
-    .panel-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .panel-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .dropzone {
-      border: 1.5px dashed rgba(56, 189, 248, 0.38);
+    .upload-area {
+      border: 1.5px dashed rgba(56, 189, 248, 0.42);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(8, 13, 25, 0.65);
       cursor: pointer;
       transition: 0.2s ease;
     }
 
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-    }
+    .upload-area:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+    .upload-area strong { display: block; font-size: 0.9rem; }
+    .upload-area small { color: var(--muted); font-size: 0.76rem; }
+    input[type="file"] { display: none; }
 
-    .dropzone strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-    }
-
-    .dropzone span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    .status-line {
-      font-size: 0.8rem;
-      color: var(--success);
-      min-height: 20px;
-      word-break: break-word;
-    }
-
-    /* Controls */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
+    textarea, .input {
+      width: 100%;
+      background: rgba(8, 13, 25, 0.8);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 18px;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 210px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 10px 12px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       outline: none;
     }
 
-    .search-box:focus {
-      border-color: var(--accent);
-    }
+    textarea:focus, .input:focus { border-color: var(--cyan); }
+    .status { font-size: 0.8rem; min-height: 20px; color: var(--emerald); font-weight: 600; }
+
+    .player-bar { padding: 16px 20px; margin-bottom: 18px; display: none; flex-direction: column; gap: 10px; }
+    .player-bar.show { display: flex; }
+    .player-bar audio { width: 100%; height: 40px; }
+
+    .toolbar { padding: 14px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .toolbar .input { flex: 1; min-width: 210px; }
 
     .btn {
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.85);
+      background: var(--surface-2);
       color: var(--text);
       padding: 9px 14px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
@@ -225,249 +160,431 @@
       gap: 6px;
     }
 
-    .btn:hover {
-      background: rgba(51, 65, 85, 0.95);
-      transform: translateY(-1px);
-    }
+    .btn:hover { border-color: var(--border-glow); transform: translateY(-1px); }
+    .btn-grad { background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #04101f; border: none; }
+    .btn-on { background: rgba(52, 211, 153, 0.18); border-color: var(--emerald); color: var(--emerald); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101d;
-      border: none;
-    }
+    .list { display: flex; flex-direction: column; gap: 14px; }
+    .card { padding: 20px; transition: 0.2s ease; }
+    .card:hover { border-color: var(--border-glow); }
 
-    .btn-primary:hover {
-      opacity: 0.94;
-    }
-
-    .btn-active {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    /* Audio Player Bar */
-    .master-audio {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .master-audio.visible {
-      display: flex;
-    }
-
-    .master-audio audio {
-      width: 100%;
-      height: 38px;
-      border-radius: 10px;
-    }
-
-    /* Cards */
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: 0.2s ease;
-    }
-
-    .card:hover {
-      background: var(--card-hover);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .card-meta {
+    .card-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .tag {
-      background: rgba(129, 140, 248, 0.16);
+    .cat-pill {
+      background: rgba(129, 140, 248, 0.18);
       color: #c7d2fe;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       font-weight: 700;
     }
 
-    .de-text {
+    .de {
       font-family: 'Inter', 'Cairo', sans-serif;
       direction: ltr;
       text-align: left;
-      font-size: 1.22rem;
-      font-weight: 700;
+      font-size: 1.24rem;
+      font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
-      user-select: text;
     }
 
-    .ar-text {
-      font-size: 1rem;
-      color: #bae6fd;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
+    .ar { font-size: 1rem; font-weight: 700; color: #7dd3fc; margin-bottom: 10px; }
+    .ar.blur { filter: blur(6px); cursor: pointer; user-select: none; }
 
-    .ar-text.hidden-ar {
-      filter: blur(6px);
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .note-box {
-      background: rgba(15, 23, 42, 0.75);
-      border-right: 3px solid var(--accent-2);
+    .note {
+      background: rgba(8, 13, 25, 0.72);
+      border-right: 3px solid var(--cyan);
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 44px 20px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-
-    @media (max-width: 600px) {
-      .de-text {
-        font-size: 1.06rem;
-      }
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty { padding: 44px 20px; text-align: center; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="wrap">
+    <header class="header glass">
       <div class="brand">
-        <div class="logo">SM</div>
+        <div class="badge-logo">SM</div>
         <div>
-          <h1>ShadowMaster Pro</h1>
-          <p>استوديو التحدث والـ Shadowing للألمانية — دعم مباشر لملفات SRT والصوت</p>
+          <h1>ShadowMaster Pro v2</h1>
+          <p>تشغيل مقاطع الفيديو الألمانية بملف SRT + الصوت محلياً بدون حظر</p>
         </div>
       </div>
-      <div class="stats">
-        <span class="pill" id="countBadge">0 جملة</span>
-        <span class="pill" id="levelBadge">B1–B2</span>
+      <div class="chips">
+        <span class="chip" id="statCount">0 جملة</span>
+        <span class="chip" id="statVersion">v2.0</span>
       </div>
     </header>
 
-    <section class="studio-grid">
-      <div class="panel">
-        <div class="panel-title">
-          <span>📄 رفع ملف ترجمة SRT</span>
-        </div>
-        <p class="panel-desc">اختر ملف <strong>.srt</strong> الخاص بالفيديو لتحويل مقاطعه وتوقيتاته إلى بطاقات تدريب فورية.</p>
-        <label class="dropzone" id="srtDrop">
-          <strong>اضغط لاختيار ملف .srt</strong>
-          <span>يدعم التوقيتات والترجمة الألمانية تلقائياً</span>
-          <input type="file" id="srtInput" accept=".srt,text/plain" />
+    <section class="grid-3">
+      <div class="box glass">
+        <div class="box-title"><span>📄 ملف ترجمة SRT</span></div>
+        <p class="box-sub">ارفع ملف <strong>.srt</strong> لتقسيم الجمل تلقائياً حسب التوقيت.</p>
+        <label class="upload-area">
+          <strong>اختيار ملف .srt</strong>
+          <small>يدعم العربية والألمانية والتوقيتات</small>
+          <input type="file" id="srtFile" accept=".srt,text/plain" />
         </label>
-        <div class="status-line" id="srtStatus"></div>
+        <div class="status" id="srtMsg"></div>
       </div>
 
-      <div class="panel">
-        <div class="panel-title">
-          <span>🎧 رفع ملف صوتي للفيديو</span>
-        </div>
-        <p class="panel-desc">ارفع ملف الصوت (MP3, WAV, M4A, OGG) لتشغيل كل جملة في توقيتها الحقيقي من الفيديو.</p>
-        <label class="dropzone" id="audioDrop">
-          <strong>اضغط لاختيار ملف صوتي</strong>
-          <span>يعمل محلياً على جهازك بدون أي حظر أو قيود</span>
-          <input type="file" id="audioInput" accept="audio/*" />
+      <div class="box glass">
+        <div class="box-title"><span>🎧 ملف الصوت للفيديو</span></div>
+        <p class="box-sub">ارفع صوت الفيديو (MP3 / WAV / M4A) لتشغيل كل جملة في وقتها.</p>
+        <label class="upload-area">
+          <strong>اختيار ملف صوتي</strong>
+          <small>تشغيل مباشر في المتصفح والتطبيق</small>
+          <input type="file" id="audioFile" accept="audio/*" />
         </label>
-        <div class="status-line" id="audioStatus"></div>
+        <div class="status" id="audioMsg"></div>
+      </div>
+
+      <div class="box glass">
+        <div class="box-title"><span>✍️ لصق نص أو SRT يدوياً</span></div>
+        <p class="box-sub">الصق محتوى SRT أو جملاً ألمانية (كل سطر جملة).</p>
+        <textarea id="pasteBox" rows="2" placeholder="الصق نص SRT أو جملاً ألمانية هنا..."></textarea>
+        <button class="btn btn-grad" id="loadPasteBtn">⚡ توليد البطاقات</button>
       </div>
     </section>
 
-    <div class="master-audio" id="masterAudioBox">
+    <div class="player-bar glass" id="playerBar">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <strong style="font-size:0.9rem;">🎵 مشغّل صوت الفيديو المرفوع</strong>
-        <span id="currentClipInfo" style="font-size:0.8rem; color:var(--accent);">جاهز</span>
+        <strong style="font-size:0.9rem;">🎚️ مشغّل الصوت الرئيسي</strong>
+        <span id="segBadge" style="font-size:0.8rem; color:var(--cyan);">جاهز</span>
       </div>
-      <audio id="videoAudioPlayer" controls preload="metadata"></audio>
+      <audio id="audioEl" controls preload="metadata"></audio>
     </div>
 
-    <div class="toolbar">
-      <input type="text" class="search-box" id="searchInput" placeholder="ابحث في الجمل الألمانية أو الترجمة أو التصنيف..." />
-      <button class="btn" id="toggleArBtn">👁️ إخفاء/إظهار الترجمة</button>
-      <button class="btn" id="speedBtn">⏩ السرعة: 1.0x</button>
-      <button class="btn btn-primary" id="exportJsonBtn">💾 حفظ JSON</button>
+    <div class="toolbar glass">
+      <input type="text" class="input" id="searchBox" placeholder="ابحث في الجمل أو التصنيفات..." />
+      <button class="btn" id="hideArBtn">👁️ إخفاء الترجمة</button>
+      <button class="btn" id="repeatBtn">🔁 تكرار: 1x</button>
+      <button class="btn" id="rateBtn">⏩ السرعة: 1.0x</button>
+      <button class="btn btn-grad" id="saveJsonBtn">💾 تصدير JSON</button>
     </div>
 
-    <main class="cards" id="cardsContainer">
-      <div class="empty">جاري تحميل الجمل...</div>
+    <main class="list" id="listEl">
+      <div class="empty glass">جاري تحميل الجمل...</div>
     </main>
   </div>
 
   <script>
-    const speeds = [1.0, 0.85, 0.75, 1.15];
-    let speedIdx = 0;
-    let hideArabic = false;
-    let sentences = [];
-    let activeAudioUrl = "";
-    let segmentStopTimer = null;
+    const rates = [1.0, 0.85, 0.75, 1.15];
+    const repeats = [1, 2, 3];
+    let rateIdx = 0;
+    let repIdx = 0;
+    let hideAr = false;
+    let items = [];
+    let audioUrl = "";
+    let stopTimer = null;
 
-    const cardsContainer = document.getElementById("cardsContainer");
-    const countBadge = document.getElementById("countBadge");
-    const searchInput = document.getElementById("searchInput");
-    const toggleArBtn = document.getElementById("toggleArBtn");
-    const speedBtn = document.getElementById("speedBtn");
-    const exportJsonBtn = document.getElementById("exportJsonBtn");
-    const srtInput = document.getElementById("srtInput");
-    const audioInput = document.getElementById("audioInput");
-    const srtStatus = document.getElementById("srtStatus");
-    const audioStatus = document.getElementById("audioStatus");
-    const masterAudioBox = document.getElementById("masterAudioBox");
-    const videoAudioPlayer = document.getElementById("videoAudioPlayer");
-    const currentClipInfo = document.getElementById("currentClipInfo");
+    const listEl = document.getElementById("listEl");
+    const statCount = document.getElementById("statCount");
+    const searchBox = document.getElementById("searchBox");
+    const hideArBtn = document.getElementById("hideArBtn");
+    const repeatBtn = document.getElementById("repeatBtn");
+    const rateBtn = document.getElementById("rateBtn");
+    const saveJsonBtn = document.getElementById("saveJsonBtn");
+    const srtFile = document.getElementById("srtFile");
+    const audioFile = document.getElementById("audioFile");
+    const pasteBox = document.getElementById("pasteBox");
+    const loadPasteBtn = document.getElementById("loadPasteBtn");
+    const srtMsg = document.getElementById("srtMsg");
+    const audioMsg = document.getElementById("audioMsg");
+    const playerBar = document.getElementById("playerBar");
+    const audioEl = document.getElementById("audioEl");
+    const segBadge = document.getElementById("segBadge");
 
-    function getRate() {
-      return speeds[speedIdx];
-    }
+    function currentRate() { return rates[rateIdx]; }
+    function currentRepeat() { return repeats[repIdx]; }
 
-    function speakGerman(text) {
-      if (!("speechSynthesis" in window)) return;
+    function speakDe(text, times = 1) {
+      if (!("speechSynthesis" in window) || !text) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "de-DE";
-      utter.rate = getRate();
-      window.speechSynthesis.speak(utter);
+      for (let i = 0; i < times; i++) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "de-DE";
+        u.rate = currentRate();
+        window.speechSynthesis.speak(u);
+      }
     }
 
-    function playSentence(item) {
-      if (segmentStopTimer) {
-        clearTimeout(segmentStopTimer);
-        segmentStopTimer = null;
+    function playClip(item) {
+      if (stopTimer) {
+        clearTimeout(stopTimer);
+        stopTimer = null;
+      }
+      const totalReps = currentRepeat();
+
+      if (audioUrl && typeof item.start === "number" && typeof item.end === "number" && item.end > item.start) {
+        let done = 0;
+        const runOnce = () => {
+          done += 1;
+          audioEl.playbackRate = currentRate();
+          audioEl.currentTime = Math.max(0, item.start - 0.1);
+          audioEl.play().catch(() => speakDe(item.de, 1));
+          segBadge.textContent = `مقطع ${item.start.toFixed(1)}s → ${item.end.toFixed(1)}s (إعادة ${done}/${totalReps})`;
+          const ms = Math.max(700, ((item.end - item.start + 0.2) / currentRate()) * 1000);
+          stopTimer = setTimeout(() => {
+            audioEl.pause();
+            if (done < totalReps) runOnce();
+          }, ms);
+        };
+        runOnce();
+      } else {
+        speakDe(item.de, totalReps);
+      }
+    }
+
+    function parseTs(str) {
+      const m = str.trim().match(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (!m) return null;
+      return +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000;
+    }
+
+    function parseSrtOrText(raw, title = "مخصص") {
+      const clean = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+      if (!clean) return [];
+
+      const blocks = clean.split(/\n\s*\n/);
+      const out = [];
+
+      for (const b of blocks) {
+        const lines = b.split("\n").map((x) => x.trim()).filter(Boolean);
+        const tIdx = lines.findIndex((x) => x.includes("-->"));
+        if (tIdx !== -1 && lines.length > tIdx + 1) {
+          const [sStr, eStr] = lines[tIdx].split("-->");
+          const start = parseTs(sStr);
+          const end = parseTs(eStr);
+          const text = lines.slice(tIdx + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          if (text && start !== null && end !== null && end > start) {
+            out.push({
+              id: `clip_${out.length + 1}`,
+              de: text,
+              ar: "أضف ترجمة أو صدّر JSON للتعديل",
+              note: `التوقيت: ${start.toFixed(1)}s – ${end.toFixed(1)}s`,
+              category: title.slice(0, 26),
+              start,
+              end
+            });
+          }
+        }
       }
 
-      if (activeAudioUrl && typeof item.start === "number" && typeof item.end === "number" && item.end > item.start) {
-        videoAudioPlayer.playbackRate = getRate();
-        videoAudioPlayer.currentTime = Math.max(0,
+      if (out.length) return out;
+
+      return clean
+        .split("\n")
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .map((line, i) => ({
+          id: `line_${i + 1}`,
+          de: line,
+          ar: "جملة مضافة يدوياً",
+          note: "جاهزة لتدريب Shadowing والنطق",
+          category: title.slice(0, 26)
+        }));
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const list = items.filter(
+        (x) =>
+          !q ||
+          (x.de || "").toLowerCase().includes(q) ||
+          (x.ar || "").toLowerCase().includes(q) ||
+          (x.category || "").toLowerCase().includes(q)
+      );
+
+      statCount.textContent = `${list.length} جملة`;
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="empty glass">لا توجد جمل مطابقة. ارفع ملف <strong>.srt</strong> أو الصق نصاً من الأعلى.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list
+        .map((x, idx) => {
+          const timeLbl =
+            typeof x.start === "number" && typeof x.end === "number"
+              ? `⏱️ ${x.start.toFixed(1)}s – ${x.end.toFixed(1)}s`
+              : `#${idx + 1}`;
+          return `
+            <article class="card glass">
+              <div class="card-top">
+                <span class="cat-pill">${esc(x.category || "عام")}</span>
+                <span>${timeLbl}</span>
+              </div>
+              <div class="de">${esc(x.de)}</div>
+              <div class="ar ${hideAr ? "blur" : ""}" onclick="this.classList.remove('blur')">${esc(x.ar)}</div>
+              ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+              <div class="actions">
+                <button class="btn btn-grad" onclick='runItem(${JSON.stringify(x.id)})'>▶️ تشغيل Shadowing</button>
+                <button class="btn" onclick='speakDe(${JSON.stringify(x.de)}, 1)'>🗣️ نطق ألماني</button>
+                <button class="btn" onclick='navigator.clipboard?.writeText(${JSON.stringify(x.de)})'>📋 نسخ</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.runItem = function (id) {
+      const found = items.find((i) => i.id === id);
+      if (found) playClip(found);
+    };
+    window.speakDe = speakDe;
+
+    srtFile.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const parsed = parseSrtOrText(String(r.result || ""), f.name.replace(/\.srt$/i, ""));
+        if (!parsed.length) {
+          srtMsg.textContent = "⚠️ تعذر قراءة مقاطع صالحة من الملف.";
+          srtMsg.style.color = "var(--amber)";
+          return;
+        }
+        items = parsed;
+        srtMsg.textContent = `✅ تم تحميل ${parsed.length} مقطع من ${f.name}`;
+        srtMsg.style.color = "var(--emerald)";
+        render();
+      };
+      r.readAsText(f, "utf-8");
+    });
+
+    audioFile.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(f);
+      audioEl.src = audioUrl;
+      playerBar.classList.add("show");
+      audioMsg.textContent = `✅ تم تحميل الصوت: ${f.name}`;
+      audioMsg.style.color = "var(--emerald)";
+    });
+
+    loadPasteBtn.addEventListener("click", () => {
+      const parsed = parseSrtOrText(pasteBox.value, "نص يدوي");
+      if (!parsed.length) return;
+      items = parsed;
+      render();
+    });
+
+    hideArBtn.addEventListener("click", () => {
+      hideAr = !hideAr;
+      hideArBtn.classList.toggle("btn-on", hideAr);
+      render();
+    });
+
+    repeatBtn.addEventListener("click", () => {
+      repIdx = (repIdx + 1) % repeats.length;
+      repeatBtn.textContent = `🔁 تكرار: ${currentRepeat()}x`;
+    });
+
+    rateBtn.addEventListener("click", () => {
+      rateIdx = (rateIdx + 1) % rates.length;
+      rateBtn.textContent = `⏩ السرعة: ${currentRate().toFixed(2)}x`;
+      audioEl.playbackRate = currentRate();
+    });
+
+    saveJsonBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = "sentences.json";
+      a.click();
+      URL.revokeObjectURL(u);
+    });
+
+    searchBox.addEventListener("input", render);
+
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'shadowmaster-v2-2026-12-11';
+        self.addEventListener('install', (e) => { self.skipWaiting(); });
+        self.addEventListener('activate', (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+              .then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener('fetch', (e) => {
+          if (e.request.mode === 'navigate') {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          }
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("data/sentences.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            items = data.map((d, i) => ({
+              id: d.id || `s_${i + 1}`,
+              de: d.de || "",
+              ar: d.ar || "",
+              note: d.note || "",
+              category: d.category || "عام",
+              start: typeof d.start === "number" ? d.start : undefined,
+              end: typeof d.end === "number" ? d.end : undefined
+            }));
+          }
+        }
+      } catch (_) {}
+
+      if (!items.length) {
+        items = [
+          {
+            id: "demo_1",
+            de: "Obwohl das Wetter heute regnerisch ist, gehen wir trotzdem spazieren.",
+            ar: "على الرغم من أن الطقس ممطر اليوم، نخرج مع ذلك للتنزه.",
+            note: "روابط B2: obwohl + trotzdem لتوضيح التناقض.",
+            category: "روابط B2"
+          },
+          {
+            id: "demo_2",
+            de: "Ich bereite mich intensiv auf die Prüfung vor.",
+            ar: "أستعد بشكل مكثف للامتحان.",
+            note: "فعل مع حرف جر: sich vorbereiten auf + Akkusativ.",
+            category: "قواعد B2"
+          }
+        ];
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
