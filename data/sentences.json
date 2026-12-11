@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hamburg_001",
+    "de": "Ich komme ursprünglich aus Bayreuth und lebe jetzt seit Anfang September hier in Hamburg.",
+    "ar": "أنا في الأصل من بايرويت وأعيش الآن منذ بداية سبتمبر هنا في هامبورغ.",
+    "note": "ursprünglich = في الأصل | seit + Dativ للمدة المستمرة حتى الآن",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 50.9,
+    "end": 58.7,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_002",
+    "de": "Ich habe immer noch Hoffnung, dass das was wird.",
+    "ar": "ما زال لدي أمل أن ينجح الأمر.",
+    "note": "dass das was wird = تعبير يومي شائع جداً بمعنى (ينجح الأمر/يضبط)",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 71.7,
+    "end": 75.4,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_003",
+    "de": "Als Frau wird man so überrumpelt von Massen an Anfragen.",
+    "ar": "كامرأة، يُفاجأ المرء ويُغمر بكميات هائلة من الطلبات.",
+    "note": "überrumpelt werden von + Dativ = يُباغَت / يُغمر فجأة (مبني للمجهول)",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 282.4,
+    "end": 288.5,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_004",
+    "de": "Ich finde es nicht schlimm, wenn die Frau mehr verdient.",
+    "ar": "لا أرى مشكلة إذا كانت المرأة تكسب مالاً أكثر.",
+    "note": "etwas schlimm finden = يعتبر شيئاً سيئاً | mehr verdienen = يكسب أكثر",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 893.4,
+    "end": 897.4,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_005",
+    "de": "Man darf niemals aufhören, miteinander zu reden.",
+    "ar": "لا يجوز أبداً التوقف عن التحدث مع بعضنا البعض.",
+    "note": "aufhören + zu + Infinitiv = يتوقف عن فعل شيء",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 1135.3,
+    "end": 1140.5,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_006",
+    "de": "Aber Liebe alleine reicht nicht immer aus.",
+    "ar": "لكن الحب وحده لا يكفي دائماً.",
+    "note": "ausreichen (فعل منفصل) = يكفي (reicht ... aus)",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 1163.5,
+    "end": 1167.8,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_007",
+    "de": "Ich glaube, man muss mit der Zeit gehen und sowas ist einfach nicht mehr aktuell.",
+    "ar": "أعتقد أنه يجب مواكبة العصر، ومثل هذه الأمور لم تعد مواكبة للوقت الحالي.",
+    "note": "mit der Zeit gehen = يواكب العصر (تعبير ممتاز لمستوى B2)",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 904.1,
+    "end": 909.5,
+    "audioUrl": ""
+  },
+  {
+    "id": "hamburg_008",
+    "de": "Steh hinter deinen Werten und geh nicht über deine Grenzen.",
+    "ar": "قف خلف قيمك ولا تتجاوز حدودك.",
+    "note": "hinter seinen Werten stehen / über seine Grenzen gehen = تعبيران قويان جداً",
+    "category": "بودكاست هامبورغ",
+    "sourceTitle": "Straßenumfrage in Hamburg",
+    "start": 1023.9,
+    "end": 1030.6,
+    "audioUrl": ""
+  }
+]
