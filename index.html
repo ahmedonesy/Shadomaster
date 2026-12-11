@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ShadowMaster Pro — مختبر الشادونغ أوفلاين</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface2: #1b2542;
+      --border: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11,16,32,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .pill {
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface2); color: var(--cyan); border: 1px solid var(--border);
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    }
+    .offline-banner {
+      background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(6,182,212,0.14));
+      border: 1px solid rgba(6,182,212,0.3);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; color: #fff; background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); }
+    .btn-amber { background: var(--amber); color: #111; }
+    .btn-red { background: var(--red); }
+    .btn-cyan { background: var(--cyan); color: #07131d; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+    .de-text {
+      direction: ltr; text-align: left; font-size: 1.3rem; font-weight: 700;
+      line-height: 1.5; margin: 12px 0 8px; color: #fff;
+    }
+    .ar-text { font-size: 0.98rem; color: #cbd5e1; margin-bottom: 8px; line-height: 1.5; }
+    .note-box {
+      background: rgba(99,102,241,0.12); border-right: 3px solid var(--primary);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.84rem; color: #c7d2fe; margin-bottom: 12px;
+    }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    .status-bar {
+      text-align: center; padding: 8px; border-radius: 10px; font-size: 0.88rem;
+      background: var(--surface2); color: var(--cyan); margin: 10px 0; font-weight: 700;
+    }
+    .anki-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .anki-btn {
+      border: none; border-radius: 12px; padding: 10px 6px; font-weight: 700; cursor: pointer;
+      color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.85rem;
+    }
+    .anki-btn small { font-size: 0.7rem; opacity: 0.85; font-weight: 500; }
+    .speech-result {
+      direction: ltr; text-align: left; padding: 10px; border-radius: 12px;
+      background: var(--surface2); margin-top: 10px; line-height: 1.7; font-size: 0.95rem;
+    }
+    .w-ok { color: #34d399; font-weight: 700; }
+    .w-miss { color: #f87171; text-decoration: underline wavy; }
+
+    .list-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.72rem; padding: 3px 8px; border-radius: 8px;
+      background: var(--surface2); color: var(--muted); margin-left: 4px;
+    }
+    .badge-real { background: rgba(16,185,129,0.16); color: #34d399; }
+    .badge-tts { background: rgba(245,158,11,0.16); color: #fbbf24; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface2); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--cyan); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .ring-wrap { display: flex; flex-direction: column; align-items: center; padding: 12px 0; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(19,27,49,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-weight: 700;
+      font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-btn.active { color: var(--cyan); }
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; border: 1px solid var(--cyan); color: #fff;
+      padding: 10px 16px; border-radius: 14px; z-index: 60;
+      display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    input, select {
+      background: var(--surface2); color: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; width: 100%;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">🎧 ShadowMaster Pro</div>
+  <div style="display:flex; gap:6px; align-items:center;">
+    <span class="pill" id="netBadge">متصل</span>
+    <span class="pill" id="dueBadge">0 للمراجعة</span>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Offline Audio Sync Card -->
+  <div class="card offline-banner" id="offlineCard">
+    <div>
+      <div style="font-weight:800; font-size:0.95rem;">📥 الصوت الحقيقي أوفلاين</div>
+      <div style="font-size:0.78rem; color:var(--muted);" id="offlineStatus">جاري فحص المقاطع الصوتية...</div>
+    </div>
+    <button class="btn btn-cyan btn-sm" id="btnCacheAll" onclick="cacheAllAudio()">⬇️ حفظ الكل أوفلاين</button>
+  </div>
+
+  <!-- TAB 1: ANKI REVIEW -->
+  <section id="tabReview">
+    <div class="card" id="reviewCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <span class="badge" id="cardCat">—</span>
+          <span class="badge" id="cardAudioBadge">—</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="color:#f87171;" onclick="deleteCurrentCard()" title="حذف الجملة">🗑️ حذف</button>
+      </div>
+
+      <div class="de-text" id="cardDe">جاري التحميل...</div>
+      <div class="ar-text" id="cardAr"></div>
+      <div class="note-box" id="cardNote"></div>
+
+      <div class="status-bar" id="shadowStatus">اضغط تشغيل لبدء الشادونغ</div>
+
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnPlay" onclick="toggleShadowLoop()">▶️ تشغيل وتكرار</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleBlur()">👁️ إخفاء/إظهار</button>
+        <button class="btn btn-ghost btn-sm" onclick="cycleSpeed()" id="btnSpeed">⚡ 1.0x</button>
+        <button class="btn btn-ghost btn-sm" onclick="cyclePause()" id="btnPause">⏱️ وقفة 3ث</button>
+        <button class="btn btn-ghost btn-sm" id="btnMic" onclick="startSpeechCheck()">🎙️ دقق نطقي</button>
+      </div>
+
+      <div id="speechResult" class="speech-result hidden"></div>
+
+      <div style="margin-top:14px; font-size:0.8rem; color:var(--muted); text-align:center;">
+        قيّم إتقانك للجملة (نظام Anki SM-2):
+      </div>
+      <div class="anki-grid">
+        <button class="anki-btn" style="background:#dc2626;" onclick="rateCard(1)">أعد<small>الآن</small></button>
+        <button class="anki-btn" style="background:#d97706;" onclick="rateCard(2)">صعب<small id="intHard">1 يوم</small></button>
+        <button class="anki-btn" style="background:#059669;" onclick="rateCard(3)">جيد<small id="intGood">3 أيام</small></button>
+        <button class="anki-btn" style="background:#2563eb;" onclick="rateCard(4)">سهل<small id="intEasy">6 أيام</small></button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="doneCard" style="text-align:center; padding:32px 16px;">
+      <div style="font-size:2.6rem;">🏆</div>
+      <h3 style="margin:8px 0;">أنجزت كل مراجعات اليوم!</h3>
+      <p style="color:var(--muted); font-size:0.9rem;">ممتاز جداً. يمكنك مراجعة جمل إضافية من المكتبة أو إضافة فيديو يوتيوب جديد من GitHub Actions.</p>
+      <button class="btn btn-cyan" onclick="practiceRandom()">🔁 تدريب حر عشوائي</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: LIBRARY -->
+  <section id="tabLibrary" class="hidden">
+    <div class="card">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث في الجمل..." oninput="renderLibrary()" />
+        <select id="catFilter" onchange="renderLibrary()">
+          <option value="all">كل التصنيفات</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--muted);">
+        <span id="libCount">0 جملة</span>
+        <button class="btn btn-ghost btn-sm" onclick="restoreDeleted()">♻️ استعادة المحذوفات</button>
+      </div>
+    </div>
+    <div id="libraryList"></div>
+  </section>
+
+  <!-- TAB 3: FLUENCY & STATS -->
+  <section id="tabStats" class="hidden">
+    <div class="card ring-wrap">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="62" stroke="#1b2542" stroke-width="12" fill="none"/>
+        <circle id="fluencyRing" cx="75" cy="75" r="62" stroke="#06b6d4" stroke-width="12" fill="none"
+                stroke-linecap="round" stroke-dasharray="389.5" stroke-dashoffset="389.5"
+                transform="rotate(-90 75 75)"/>
+        <text x="75" y="72" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" id="fluencyPct">0%</text>
+        <text x="75" y="95" text-anchor="middle" fill="#94a3b8" font-size="12" id="cefrLbl">تقدير: B1</text>
+      </svg>
+      <div style="font-weight:800; margin-top:6px;">مؤشر الطلاقة الألمانية</div>
+      <div style="font-size:0.8rem; color:var(--muted);">يُحسب من الإتقان + دقة النطق + الاستمرارية</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-val" id="stMastered">0</div><div class="stat-lbl">جمل متقنة ★</div></div>
+      <div class="stat-box"><div class="stat-val" id="stStreak">0 🔥</div><div class="stat-lbl">سلسلة الأيام</div></div>
+      <div class="stat-box"><div class="stat-val" id="stAccuracy">—</div><div class="stat-lbl">متوسط دقة النطق</div></div>
+      <div class="stat-box"><div class="stat-val" id="stXP">0 XP</div><div class="stat-lbl">نقاط التقدم</div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px;">⚙️ النسخ الاحتياطي ونقل التقدم</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="exportProgress()">📤 تصدير تقدمي</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">📥 استيراد تقدم</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importProgress(event)" />
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Undo Toast -->
+<div class="toast" id="undoToast">
+  <span>تم حذف الجملة</span>
+  <button class="btn btn-cyan btn-sm" onclick="undoDelete()">تراجع</button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="navReview" onclick="switchTab('Review')">🧠<span>المراجعة</span></button>
+  <button class="nav-btn" id="navLibrary" onclick="switchTab('Library')">📚<span>المكتبة</span></button>
+  <button class="nav-btn" id="navStats" onclick="switchTab('Stats')">📊<span>الطلاقة</span></button>
+</nav>
+
+<audio id="realAudio" preload="auto"></audio>
+
+<script>
+const STORAGE_KEY = 'shadowmaster_progress_v2';
+let allSentences = [];
+let state = {
+  srs: {},        // id -> { interval, ease, reps, due }
+  deleted: [],    // [id, ...]
+  xp: 0,
+  streak: 0,
+  lastDay: null,
+  accScores: []   // pronunciation accuracy history
+};
+
+let queue = [];
+let currentCard = null;
+let lastDeletedId = null;
+let isLooping = false;
+let pauseTimer = null;
+let speedList = [0.75, 0.85, 1.0, 1.15];
+let speedIdx = 2;
+let pauseList = [1, 2, 3, 4, 5];
+let pauseIdx = 2;
+let blurred = false;
+
+const audioEl = document.getElementById('realAudio');
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = { ...state, ...saved };
+  } catch (e) {}
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function updateNetBadge() {
+  const el = document.getElementById('netBadge');
+  if (navigator.onLine) {
+    el.textContent = '🟢 متصل';
+    el.style.color = '#34d399';
+  } else {
+    el.textContent = '✈️ أوفلاين';
+    el.style.color = '#fbbf24';
+  }
+}
+window.addEventListener('online', updateNetBadge);
+window.addEventListener('offline', updateNetBadge);
+
+async function init() {
+  loadState();
+  updateNetBadge();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  try {
+    const res = await fetch('./data/sentences.json');
+    allSentences = await res.json();
+  } catch (e) {
+    allSentences = [];
+  }
+  populateCategories();
+  rebuildQueue();
+  renderCurrentCard();
+  renderLibrary();
+  renderStats();
+  checkOfflineCacheStatus();
+}
+
+function activeSentences() {
+  return allSentences.filter(s => !state.deleted.includes(s.id));
+}
+
+function rebuildQueue() {
+  const now = Date.now();
+  const list = activeSentences();
+  queue = list.filter(s => {
+    const rec = state.srs[s.id];
+    return !rec || rec.due <= now;
+  });
+  document.getElementById('dueBadge').textContent = `${queue.length} للمراجعة`;
+  currentCard = queue[0] || null;
+}
+
+function renderCurrentCard() {
+  stopShadowLoop();
+  document.getElementById('speechResult').classList.add('hidden');
+  if (!currentCard) {
+    document.getElementById('reviewCard').classList.add('hidden');
+    document.getElementById('doneCard').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('reviewCard').classList.remove('hidden');
+  document.getElementById('doneCard').classList.add('hidden');
+
+  document.getElementById('cardCat').textContent = currentCard.category || 'عام';
+  const badge = document.getElementById('cardAudioBadge');
+  if (currentCard.audioUrl) {
+    badge.textContent = '🎧 صوت حقيقي';
+    badge.className = 'badge badge-real';
+  } else {
+    badge.textContent = '🗣️ نطق TTS';
+    badge.className = 'badge badge-tts';
+  }
+
+  document.getElementById('cardDe').textContent = currentCard.de;
+  document.getElementById('cardAr').textContent = currentCard.ar || '';
+  const noteEl = document.getElementById('cardNote');
+  if (currentCard.note) {
+    noteEl.textContent = '💡 ' + currentCard.note;
+    noteEl.classList.remove('hidden');
+  } else {
+    noteEl.classList.add('hidden');
+  }
+  blurred = false;
+  applyBlur();
+  document.getElementById('shadowStatus').textContent = 'اضغط تشغيل لبدء الشادونغ';
+
+  // Preview SM-2 intervals
+  const rec = state.srs[currentCard.id] || { interval: 0, ease: 2.5, reps: 0 };
+  document.getElementById('intHard').textContent = Math.max(1, Math.round((rec.interval || 1) * 1.2)) + ' يوم';
+  document.getElementById('intGood').textContent = (rec.reps === 0 ? 1 : rec.reps === 1 ? 3 : Math.round(rec.interval * rec.ease)) + ' يوم';
+  document.getElementById('intEasy').textContent = (rec.reps === 0 ? 4 : Math.round((rec.interval || 2) * rec.ease * 1.3)) + ' يوم';
+}
+
+function toggleBlur() { blurred = !blurred; applyBlur(); }
+function applyBlur() {
+  document.getElementById('cardDe').style.filter = blurred ? 'blur(7px)' : 'none';
+  document.getElementById('cardAr').style.filter = blurred ? 'blur(7px)' : 'none';
+}
+
+function cycleSpeed() {
+  speedIdx = (speedIdx + 1) % speedList.length;
+  document.getElementById('btnSpeed').textContent = `⚡ ${speedList[speedIdx]}x`;
+  audioEl.playbackRate = speedList[speedIdx];
+}
+
+function cyclePause() {
+  pauseIdx = (pauseIdx + 1) % pauseList.length;
+  document.getElementById('btnPause').textContent = `⏱️ وقفة ${pauseList[pauseIdx]}ث`;
+}
+
+function stopShadowLoop() {
+  isLooping = false;
+  clearTimeout(pauseTimer);
+  audioEl.pause();
+  audioEl.onended = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  document.getElementById('btnPlay').textContent = '▶️ تشغيل وتكرار';
+}
+
+function toggleShadowLoop() {
+  if (isLooping) {
+    stopShadowLoop();
+    document.getElementById('shadowStatus').textContent = 'متوقف';
+    return;
+  }
+  if (!currentCard) return;
+  isLooping = true;
+  document.getElementById('btnPlay').textContent = '⏹️ إيقاف';
+  playOnce();
+}
+
+function playOnce() {
+  if (!isLooping || !currentCard) return;
+  const status = document.getElementById('shadowStatus');
+  status.textContent = '🎧 استمع الآن...';
+
+  const onDone = () => {
+    if (!isLooping) return;
+    let sec = pauseList[pauseIdx];
+    status.textContent = `🗣️ دورك الآن — أعد الجملة بصوتك (${sec}ث)...`;
+    const tick = () => {
+      if (!isLooping) return;
+      sec--;
+      if (sec > 0) {
+        status.textContent = `🗣️ دورك الآن — أعد الجملة بصوتك (${sec}ث)...`;
+        pauseTimer = setTimeout(tick, 1000);
+      } else {
+        playOnce();
+      }
+    };
+    pauseTimer = setTimeout(tick, 1000);
+  };
+
+  if (currentCard.audioUrl) {
+    audioEl.src = currentCard.audioUrl;
+    audioEl.playbackRate = speedList[speedIdx];
+    audioEl.onended = onDone;
+    audioEl.onerror = () => speakTTS(currentCard.de, onDone);
+    audioEl.play().catch(() => speakTTS(currentCard.de, onDone));
+  } else {
+    speakTTS(currentCard.de, onDone);
+  }
+}
+
+function speakTTS(text, onEnd) {
+  if (!('speechSynthesis' in window)) { onEnd(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = speedList[speedIdx];
+  u.onend = onEnd;
+  speechSynthesis.speak(u);
+}
+
+// Anki SM-2 Rating
+function rateCard(q) {
+  if (!currentCard) return;
+  const id = currentCard.id;
+  let rec = state.srs[id] || { interval: 0, ease: 2.5, reps: 0, due: 0 };
+
+  if (q === 1) {
+    rec.reps = 0;
+    rec.interval = 0;
+    rec.due = Date.now() + 60 * 1000; // 1 min later
+  } else {
+    if (rec.reps === 0) rec.interval = q === 4 ? 4 : 1;
+    else if (rec.reps === 1) rec.interval = q === 2 ? 2 : q === 3 ? 3 : 6;
+    else {
+      const mult = q === 2 ? 1.2 : q === 3 ? rec.ease : rec.ease * 1.3;
+      rec.interval = Math.max(1, Math.round(rec.interval * mult));
+    }
+    rec.reps += 1;
+    rec.ease = Math.max(1.3, rec.ease + (q === 2 ? -0.15 : q === 4 ? 0.15 : 0));
+    rec.due = Date.now() + rec.interval * 86400000;
+  }
+
+  state.srs[id] = rec;
+  state.xp += (q === 1 ? 2 : q * 5);
+  updateStreak();
+  saveState();
+
+  rebuildQueue();
+  renderCurrentCard();
+  renderLibrary();
+  renderStats();
+}
+
+function updateStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.lastDay === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  state.streak = (state.lastDay === yesterday) ? state.streak + 1 : 1;
+  state.lastDay = today;
+}
+
+// Delete & Undo
+function deleteCardById(id) {
+  if (!state.deleted.includes(id)) {
+    state.deleted.push(id);
+    lastDeletedId = id;
+    saveState();
+    rebuildQueue();
+    renderCurrentCard();
+    renderLibrary();
+    renderStats();
+    showUndoToast();
+  }
+}
+
+function deleteCurrentCard() {
+  if (currentCard) deleteCardById(currentCard.id);
+}
+
+function showUndoToast() {
+  const t = document.getElementById('undoToast');
+  t.style.display = 'flex';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.display = 'none'; }, 5000);
+}
+
+function undoDelete() {
+  if (!lastDeletedId) return;
+  state.deleted = state.deleted.filter(id => id !== lastDeletedId);
+  lastDeletedId = null;
+  saveState();
+  document.getElementById('undoToast').style.display = 'none';
+  rebuildQueue();
+  renderCurrentCard();
+  renderLibrary();
+  renderStats();
+}
+
+function restoreDeleted() {
+  if (!state.deleted.length) return alert('لا توجد جمل محذوفة.');
+  if (confirm(`استعادة ${state.deleted.length} جملة محذوفة؟`)) {
+    state.deleted = [];
+    saveState();
+    rebuildQueue();
+    renderCurrentCard();
+    renderLibrary();
+    renderStats();
+  }
+}
+
+function practiceRandom() {
+  const list = activeSentences();
+  if (!list.length) return;
+  currentCard = list[Math.floor(Math.random() * list.length)];
+  renderCurrentCard();
+}
+
+// Pronunciation Checker (Web Speech API)
+function startSpeechCheck() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('المتصفح لا يدعم التعرف على الصوت (استخدم Chrome).');
+  stopShadowLoop();
+  const rec = new SR();
+  rec.lang = 'de-DE';
+  rec.interimResults = false;
+  const btn = document.getElementById('btnMic');
+  btn.textContent = '🔴 استمع...';
+
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript;
+    const norm = s => s.toLowerCase().replace(/[^a-zäöüß\s]/g, '').split(/\s+/).filter(Boolean);
+    const targetWords = norm(currentCard.de);
+    const spokenSet = new Set(norm(spoken));
+    let matched = 0;
+    const html = targetWords.map(w => {
+      if (spokenSet.has(w)) { matched++; return `<span class="w-ok">${w}</span>`; }
+      return `<span class="w-miss">${w}</span>`;
+    }).join(' ');
+    const pct = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+    state.accScores.push(pct);
+    if (state.accScores.length > 50) state.accScores.shift();
+    state.xp += Math.round(pct / 10);
+    saveState();
+    renderStats();
+
+    const box = document.getElementById('speechResult');
+    box.innerHTML = `<div style="direction:rtl; text-align:right; margin-bottom:6px; font-weight:700; color:#34d399;">دقة النطق: ${pct}%</div>${html}`;
+    box.classList.remove('hidden');
+  };
+  rec.onend = () => { btn.textContent = '🎙️ دقق نطقي'; };
+  rec.start();
+}
+
+// Library
+function populateCategories() {
+  const cats = [...new Set(allSentences.map(s => s.category).filter(Boolean))];
+  const sel = document.getElementById('catFilter');
+  sel.innerHTML = '<option value="all">كل التصنيفات</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+function renderLibrary() {
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  const list = activeSentences().filter(s =>
+    (cat === 'all' || s.category === cat) &&
+    (!q || s.de.toLowerCase().includes(q) || (s.ar || '').includes(q))
+  );
+  document.getElementById('libCount').textContent = `${list.length} جملة`;
+  const box = document.getElementById('libraryList');
+  box.innerHTML = list.map(s => {
+    const rec = state.srs[s.id];
+    const mastery = rec && rec.interval >= 6 ? '★ متقن' : rec && rec.reps > 0 ? `✓ ${rec.reps}` : 'جديد';
+    return `
+      <div class="list-item">
+        <div style="flex:1; cursor:pointer;" onclick="openFromLibrary('${s.id}')">
+          <div style="direction:ltr; text-align:left; font-weight:700; font-size:0.95rem; margin-bottom:4px;">${s.de}</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">${s.ar || ''}</div>
+          <div>
+            <span class="badge">${mastery}</span>
+            <span class="badge ${s.audioUrl ? 'badge-real' : 'badge-tts'}">${s.audioUrl ? '🎧 حقيقي' : '🗣️ TTS'}</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="align-self:center; color:#f87171;" onclick="deleteCardById('${s.id}')">🗑️</button>
+      </div>`;
+  }).join('');
+}
+
+function openFromLibrary(id) {
+  currentCard = allSentences.find(s => s.id === id);
+  switchTab('Review');
+  renderCurrentCard();
+}
+
+// Offline Audio Caching (Cache API)
+async function checkOfflineCacheStatus() {
+  const clips = activeSentences().filter(s => s.audioUrl).map(s => s.audioUrl);
+  const el = document.getElementById('offlineStatus');
+  if (!clips.length) {
+    el.textContent = 'أضف أول فيديو يوتيوب من GitHub Actions لتوليد المقاطع الصوتية الحقيقية.';
+    document.getElementById('btnCacheAll').classList.add('hidden');
+    return;
+  }
+  document.getElementById('btnCacheAll').classList.remove('hidden');
+  if (!('caches' in window)) {
+    el.textContent = `${clips.length} مقطع صوتي جاهز.`;
+    return;
+  }
+  const cache = await caches.open('shadowmaster-audio-v1');
+  let cachedCount = 0;
+  for (const url of clips) {
+    if (await cache.match(url)) cachedCount++;
+  }
+  el.textContent = cachedCount === clips.length
+    ? `✅ جميع المقاطع (${clips.length}) محفوظة أوفلاين على جهازك!`
+    : `محفوظ أوفلاين: ${cachedCount} من ${clips.length} مقطع صوتي`;
+}
+
+async function cacheAllAudio() {
+  const clips = activeSentences().filter(s => s.audioUrl).map(s => s.audioUrl);
+  if (!clips.length || !('caches' in window)) return;
+  const btn = document.getElementById('btnCacheAll');
+  const status = document.getElementById('offlineStatus');
+  btn.disabled = true;
+  const cache = await caches.open('shadowmaster-audio-v1');
+  let done = 0;
+  for (const url of clips) {
+    try {
+      const exists = await cache.match(url);
+      if (!exists) await cache.add(url);
+    } catch (e) {}
+    done++;
+    status.textContent = `⏳ جاري التحميل للأوفلاين: ${done} / ${clips.length}...`;
+  }
+  btn.disabled = false;
+  checkOfflineCacheStatus();
+}
+
+// Stats & Fluency
+function renderStats() {
+  const list = activeSentences();
+  const mastered = list.filter(s => state.srs[s.id] && state.srs[s.id].interval >= 6).length;
+  const avgAcc = state.accScores.length
+    ? Math.round(state.accScores.reduce((a,b) => a+b, 0) / state.accScores.length)
+    : null;
+
+  const masteryRatio = list.length ? mastered / list.length : 0;
+  const fluency = Math.min(100, Math.round(
+    masteryRatio * 55 + ((avgAcc || 50) / 100) * 30 + Math.min(state.streak, 15)
+  ));
+
+  const ring = document.getElementById('fluencyRing');
+  ring.style.strokeDashoffset = 389.5 * (1 - fluency / 100);
+  document.getElementById('fluencyPct').textContent = fluency + '%';
+  document.getElementById('cefrLbl').textContent =
+    fluency >= 80 ? 'تقدير: C1' : fluency >= 55 ? 'تقدير: B2+' : fluency >= 30 ? 'تقدير: B2' : 'تقدير: B1';
+
+  document.getElementById('stMastered').textContent = `${mastered}/${list.length}`;
+  document.getElementById('stStreak').textContent = `${state.streak} 🔥`;
+  document.getElementById('stAccuracy').textContent = avgAcc !== null ? `${avgAcc}%` : '—';
+  document.getElementById('stXP').textContent = `${state.xp} XP`;
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shadowmaster-progress.json';
+  a.click();
+}
+
+function importProgress(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      state = { ...state, ...JSON.parse(r.result) };
+      saveState();
+      rebuildQueue(); renderCurrentCard(); renderLibrary(); renderStats();
+      alert('✅ تم استيراد تقدمك بنجاح!');
+    } catch (err) { alert('❌ ملف غير صالح'); }
+  };
+  r.readAsText(file);
+}
+
+function switchTab(name) {
+  stopShadowLoop();
+  ['Review', 'Library', 'Stats'].forEach(t => {
+    document.getElementById('tab' + t).classList.toggle('hidden', t !== name);
+    document.getElementById('nav' + t).classList.toggle('active', t === name);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
